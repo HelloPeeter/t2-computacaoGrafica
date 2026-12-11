@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<title>Cubagem em AR</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+		<link rel="stylesheet" href="src/index.css">
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "./node_modules/three/build/three.module.js",
+					"three/addons/": "./node_modules/three/examples/jsm/"
+				}
+			}
+		</script>
+	</head>
+	<body>
+
+		<div id="ar" style="display: none">
+
+			<div class="topo">
+
+				<div id="instrucao" class="painel">
+					<span class="rotulo">Passo atual</span>
+					<p id="instrucao-texto"></p>
+				</div>
+
+				<div class="linha">
+					<div id="validacao" class="painel" data-estado="neutro">
+						<strong id="validacao-titulo"></strong>
+						<ul id="validacao-motivos"></ul>
+					</div>
+					<button id="b-legenda" class="mini" type="button" aria-expanded="false">Legenda</button>
+				</div>
+
+				<div id="legenda" class="painel" hidden>
+					<span class="rotulo">Faixa de volume</span>
+					<ul>
+						<li><i class="cor" data-cor="vermelha"></i>Vermelha: <span id="faixa-vermelha"></span></li>
+						<li><i class="cor" data-cor="verde"></i>Verde: <span id="faixa-verde"></span></li>
+						<li><i class="cor" data-cor="azul"></i>Azul: <span id="faixa-azul"></span></li>
+					</ul>
+					<span class="rotulo">Pode ficar sobre</span>
+					<ul>
+						<li><i class="cor" data-cor="vermelha"></i>Vermelha: palete, vermelha</li>
+						<li><i class="cor" data-cor="verde"></i>Verde: palete, verde, vermelha</li>
+						<li><i class="cor" data-cor="azul"></i>Azul: palete, azul, verde, vermelha</li>
+					</ul>
+					<span class="rotulo">Cor da borda</span>
+					<ul>
+						<li><i class="borda" data-borda="pode"></i>Amarela: posição ou caixa livre</li>
+						<li><i class="borda" data-borda="problema"></i>Magenta: caixa com problema</li>
+						<li><i class="borda" data-borda="causa"></i>Ciano: caixas que causam o problema</li>
+					</ul>
+				</div>
+
+				<div id="aviso" role="status"></div>
+
+			</div>
+
+			<div class="base">
+
+				<div id="dados" class="painel">
+					<div>
+						<span id="dados-titulo" class="rotulo">Caixa atual</span>
+						<p><i id="dados-chip" class="chip"></i><strong id="dados-cor">-</strong></p>
+						<p id="dados-dimensoes">-</p>
+						<p id="dados-volume">-</p>
+					</div>
+					<div>
+						<span class="rotulo">Empilhado</span>
+						<p><strong id="total-caixas">0 caixas</strong></p>
+						<p id="total-volume">0 cm³</p>
+					</div>
+				</div>
+
+				<div class="botoes">
+					<div class="grade g3">
+						<button id="b-vermelha" class="cor-btn" data-cor="vermelha" type="button">Vermelha</button>
+						<button id="b-verde" class="cor-btn" data-cor="verde" type="button">Verde</button>
+						<button id="b-azul" class="cor-btn" data-cor="azul" type="button">Azul</button>
+					</div>
+					<div class="grade g4">
+						<button id="b-girar" type="button">Girar</button>
+						<button id="b-mover" type="button">Mover</button>
+						<button id="b-excluir" type="button">Excluir</button>
+						<button id="b-cancelar" type="button">Cancelar</button>
+					</div>
+					<div class="grade g2">
+						<button id="b-reiniciar" class="pequeno" type="button">Reiniciar</button>
+						<button id="b-sair" class="pequeno" type="button">Sair do AR</button>
+					</div>
+				</div>
+
+			</div>
+
+			<div id="confirma" hidden>
+				<div class="painel">
+					<p>Apagar o palete e todas as caixas e detectar a superfície de novo?</p>
+					<div class="grade g2">
+						<button id="b-confirma-nao" type="button">Voltar</button>
+						<button id="b-confirma-sim" class="perigo" type="button">Apagar tudo</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+
+		<script type="module" src="src/main.js"></script>
+	</body>
+</html>

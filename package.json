@@ -1,0 +1,17 @@
+{
+  "name": "cubagem-webxr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auxílio à cubagem e picking em realidade aumentada com WebXR e Three.js",
+  "scripts": {
+    "start": "serve -l 3000 .",
+    "tunel": "cloudflared tunnel --url http://localhost:3000"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "cloudflared": "^0.9.0",
+    "serve": "^14.2.8"
+  }
+}
