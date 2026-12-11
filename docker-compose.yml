@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTA}:80"
+
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://app:80
+    depends_on:
+      - app
+    # poucas tentativas: muitos túneis rápidos seguidos geram bloqueio 429 da Cloudflare
+    restart: on-failure:3
